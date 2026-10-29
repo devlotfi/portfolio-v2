@@ -51,7 +51,7 @@ export default function TimelineSection({
               cardPosition === "LEFT" ? cardTranslateLeft : cardTranslateRight,
             opacity: cardOpacity,
           }}
-          className="flex relative flex-col will-change-[transform,opacity] gap-3 z-10 rounded-2xl p-[1.2rem] bg-background-light-100 card-outline-light dark:bg-background-dark-100 dark:card-outline-dark"
+          className="flex relative flex-col gap-3 z-10 rounded-2xl p-[1.2rem] bg-background-light-100 card-outline-light dark:bg-background-dark-100 dark:card-outline-dark"
         >
           <Chip
             size="lg"
