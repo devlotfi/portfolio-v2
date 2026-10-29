@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
+import { Skeleton } from "@heroui/react";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { faGlobe } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,6 +11,16 @@ interface Props {
 }
 
 export default function Project({ project }: Props) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
+
+  // Runs on mount and whenever the source changes. Also covers cached
+  // images that finished loading before React attached onLoad.
+  useEffect(() => {
+    const img = imgRef.current;
+    setThumbnailLoaded(!!img && img.complete && img.naturalWidth > 0);
+  }, [project.thumbnail]);
+
   return (
     <motion.div
       initial={{
@@ -34,14 +46,23 @@ export default function Project({ project }: Props) {
         </div>
       </div>
 
-      <img
-        className="flex rounded-md border border-divider hover:mask-none"
-        style={{
-          maskImage: "linear-gradient(to bottom, #fff, transparent)",
-        }}
-        src={project.thumbnail}
-        alt="thumbnail"
-      />
+      <div className={`relative ${thumbnailLoaded ? "" : "min-h-[10rem]"}`}>
+        {!thumbnailLoaded && (
+          <Skeleton className="absolute inset-0 rounded-md" />
+        )}
+        <img
+          ref={imgRef}
+          className={`flex w-full rounded-md border border-divider hover:mask-none transition-opacity duration-500 ${
+            thumbnailLoaded ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            maskImage: "linear-gradient(to bottom, #fff, transparent)",
+          }}
+          src={project.thumbnail}
+          alt="thumbnail"
+          onLoad={() => setThumbnailLoaded(true)}
+        />
+      </div>
 
       <div className="flex flex-1 text-[9pt]">{project.description}</div>
 

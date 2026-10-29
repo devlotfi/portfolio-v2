@@ -185,7 +185,8 @@ export default function AboutSection() {
             Committed to delivering innovative, user-focused solutions, I stay
             updated on industry trends and excel in both solo and collaborative
             projects. I hold a Bachelor's in Information Systems and Software
-            Engineering from{" "}
+            Engineering and a Master's degree in networking and dsitributed
+            systems from{" "}
             <a
               className="inline underline font-bold bg-accent-gradient bg-clip-text text-transparent"
               href="https://www.usthb.dz/"

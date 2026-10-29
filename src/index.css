@@ -17,6 +17,13 @@
   .dropdown__popover {
     @apply bg-background-light-100 dark:bg-background-dark-100 shadow-2xl border border-border;
   }
+
+  .skeleton {
+    @apply bg-background; /* Change base background */
+  }
+  .skeleton--shimmer::after {
+    @apply via-surface; /* shimmer highlight color */
+  }
 }
 
 @layer base {

@@ -1,6 +1,6 @@
 import {
   faCode,
-  faDatabase,
+  faMicrochip,
   faServer,
   faStar,
   faWindowRestore,
@@ -14,31 +14,36 @@ import CssSVG from "../assets/skills/css.svg";
 import TypescriptSVG from "../assets/skills/typescript.svg";
 import PythonSVG from "../assets/skills/python.svg";
 import CsSVG from "../assets/skills/cs.svg";
+import CSVG from "../assets/skills/c.svg";
+import CppSVG from "../assets/skills/cpp.svg";
 import JavaSVG from "../assets/skills/java.svg";
+import KotlinSVG from "../assets/skills/kotlin.svg";
 
 import ReactSVG from "../assets/skills/react.svg";
 import TailwindSVG from "../assets/skills/tailwind.svg";
-import HeroUISVG from "../assets/skills/hero-ui.svg";
-import DaisyUISVG from "../assets/skills/daisy-ui.svg";
 import ElectronSVG from "../assets/skills/electron.svg";
-import TauriSVG from "../assets/skills/tauri.svg";
 import ExpoSVG from "../assets/skills/expo.svg";
+import JetpackComposeSVG from "../assets/skills/jetpack-compose.svg";
 
 import NodeJsSVG from "../assets/skills/nodejs.svg";
 import NestJsSVG from "../assets/skills/nestjs.svg";
-import NextJsSVG from "../assets/skills/nextjs.svg";
+import AspNetSVG from "../assets/skills/aspnet.svg";
+import HonoSVG from "../assets/skills/hono.svg";
 import DjangoSVG from "../assets/skills/django.svg";
-import RedisSVG from "../assets/skills/redis.svg";
-import OpenapiSVG from "../assets/skills/openapi.svg";
-import GraphqlSVG from "../assets/skills/graphql.svg";
+import CloudflareSVG from "../assets/skills/cloudflare.svg";
 
-import PostgresSVG from "../assets/skills/postgres.svg";
-import MongodbSVG from "../assets/skills/mongodb.svg";
-import OracleSVG from "../assets/skills/oracle.svg";
+import ArduinoSVG from "../assets/skills/arduino.svg";
+import EspressifSVG from "../assets/skills/espressif.svg";
+import MqttSVG from "../assets/skills/mqtt.svg";
+import LvglSVG from "../assets/skills/lvgl.svg";
 
 import GitSVG from "../assets/skills/git.svg";
 import FigmaSVG from "../assets/skills/figma.svg";
-import ArduinoSVG from "../assets/skills/arduino.svg";
+import GraphqlSVG from "../assets/skills/graphql.svg";
+import LinuxSVG from "../assets/skills/linux.svg";
+import DockerSVG from "../assets/skills/docker.svg";
+import KubernetesSVG from "../assets/skills/kubernetes.svg";
+import ContainerlabSVG from "../assets/skills/containerlab.svg";
 
 import { useContext } from "react";
 import { NavigationContext } from "../context/navigation-context";
@@ -72,6 +77,9 @@ export default function SkillsSection() {
             <SkillCard title="Typescript" image={TypescriptSVG}></SkillCard>
             <SkillCard title="Python" image={PythonSVG}></SkillCard>
             <SkillCard title="C#" image={CsSVG}></SkillCard>
+            <SkillCard title="C" image={CSVG}></SkillCard>
+            <SkillCard title="C++" image={CppSVG}></SkillCard>
+            <SkillCard title="Kotlin" image={KotlinSVG}></SkillCard>
             <SkillCard title="Java" image={JavaSVG}></SkillCard>
           </SkillsLineSection>
           <SkillsLineSection
@@ -84,11 +92,12 @@ export default function SkillsSection() {
           >
             <SkillCard title="React" image={ReactSVG}></SkillCard>
             <SkillCard title="Tailwind" image={TailwindSVG}></SkillCard>
-            <SkillCard title="Hero UI" image={HeroUISVG}></SkillCard>
-            <SkillCard title="Daisy UI" image={DaisyUISVG}></SkillCard>
             <SkillCard title="Electron" image={ElectronSVG}></SkillCard>
-            <SkillCard title="Tauri" image={TauriSVG}></SkillCard>
             <SkillCard title="Expo" image={ExpoSVG}></SkillCard>
+            <SkillCard
+              title="Jetpack Compose"
+              image={JetpackComposeSVG}
+            ></SkillCard>
           </SkillsLineSection>
           <SkillsLineSection
             title="Back-end"
@@ -100,26 +109,26 @@ export default function SkillsSection() {
           >
             <SkillCard title="Node JS" image={NodeJsSVG}></SkillCard>
             <SkillCard title="Nest JS" image={NestJsSVG}></SkillCard>
-            <SkillCard title="Next JS" image={NextJsSVG}></SkillCard>
+            <SkillCard title="Hono" image={HonoSVG}></SkillCard>
+            <SkillCard title="ASP.NET" image={AspNetSVG}></SkillCard>
             <SkillCard title="Django" image={DjangoSVG}></SkillCard>
-            <SkillCard title="Redis" image={RedisSVG}></SkillCard>
-            <SkillCard title="Openapi (Swagger)" image={OpenapiSVG}></SkillCard>
-            <SkillCard title="Graphql" image={GraphqlSVG}></SkillCard>
+            <SkillCard title="Cloudflare" image={CloudflareSVG}></SkillCard>
           </SkillsLineSection>
           <SkillsLineSection
-            title="Databases"
-            icon={faDatabase}
+            title="Embedded & IOT"
+            icon={faMicrochip}
             right
             top
             bottom
             index={5}
           >
-            <SkillCard title="Postgres" image={PostgresSVG}></SkillCard>
-            <SkillCard title="MongoDB" image={MongodbSVG}></SkillCard>
-            <SkillCard title="OracleDB" image={OracleSVG}></SkillCard>
+            <SkillCard title="Arduino" image={ArduinoSVG}></SkillCard>
+            <SkillCard title="Espressif" image={EspressifSVG}></SkillCard>
+            <SkillCard title="MQTT" image={MqttSVG}></SkillCard>
+            <SkillCard title="LVGL" image={LvglSVG}></SkillCard>
           </SkillsLineSection>
           <SkillsLineSection
-            title="Tools"
+            title="Other"
             icon={faWrench}
             left
             top
@@ -128,7 +137,11 @@ export default function SkillsSection() {
           >
             <SkillCard title="Git" image={GitSVG}></SkillCard>
             <SkillCard title="Figma" image={FigmaSVG}></SkillCard>
-            <SkillCard title="Arduino" image={ArduinoSVG}></SkillCard>
+            <SkillCard title="Linux" image={LinuxSVG}></SkillCard>
+            <SkillCard title="Docker" image={DockerSVG}></SkillCard>
+            <SkillCard title="Kubernetes" image={KubernetesSVG}></SkillCard>
+            <SkillCard title="Containerlab" image={ContainerlabSVG}></SkillCard>
+            <SkillCard title="Graphql" image={GraphqlSVG}></SkillCard>
           </SkillsLineSection>
         </div>
       </div>

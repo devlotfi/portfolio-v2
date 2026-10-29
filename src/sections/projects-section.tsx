@@ -12,6 +12,10 @@ import { motion } from "motion/react";
 import { ProjectType } from "../types/project";
 import axios, { AxiosResponse } from "axios";
 
+interface ProjectsList {
+  items: ProjectType[];
+}
+
 export default function ProjectsSection() {
   const { sectionRefs } = useContext(NavigationContext);
   const [showFullList, setShowFullList] = useState<boolean>(false);
@@ -20,14 +24,10 @@ export default function ProjectsSection() {
     refetchOnWindowFocus: false,
     queryKey: ["PROJECTS"],
     queryFn: async () => {
-      try {
-        const res: AxiosResponse<ProjectType[]> = await axios.get(
-          `${import.meta.env.BASE_URL}projects.json`,
-        );
-        return res.data;
-      } catch {
-        return [];
-      }
+      const res: AxiosResponse<ProjectsList> = await axios.get(
+        `${import.meta.env.BASE_URL}projects.json`,
+      );
+      return res.data;
     },
   });
 
@@ -39,11 +39,11 @@ export default function ProjectsSection() {
       </SectionTitleH1>
       <div className="flex flex-col relative gap-[2rem]">
         {!isLoading && data ? (
-          data
+          data.items
             .filter((project) => project.highlighted)
             .map((project, index) => (
               <HighlightedProject
-                key={project.id}
+                key={project.repositoryName}
                 index={index}
                 project={project}
               ></HighlightedProject>
@@ -91,8 +91,8 @@ export default function ProjectsSection() {
       {showFullList ? (
         !isLoading && data ? (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 mt-[2rem] gap-7 w-full  max-w-screen-lg">
-            {data.map((project) => (
-              <Project key={project.id} project={project}></Project>
+            {data.items.map((project) => (
+              <Project key={project.repositoryName} project={project}></Project>
             ))}
           </div>
         ) : (

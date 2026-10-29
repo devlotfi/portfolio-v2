@@ -1,8 +1,9 @@
-import { useContext, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGlobe } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { motion, useScroll, useTransform } from "motion/react";
+import { Skeleton } from "@heroui/react";
 import { NavigationContext } from "../context/navigation-context";
 import { ProjectType } from "../types/project";
 
@@ -13,7 +14,9 @@ interface Props {
 
 export default function HighlightedProject({ index, project }: Props) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const { scrollRef } = useContext(NavigationContext);
+  const [thumbnailLoaded, setThumbnailLoaded] = useState(false);
 
   const { scrollYProgress } = useScroll({
     container: scrollRef,
@@ -22,6 +25,11 @@ export default function HighlightedProject({ index, project }: Props) {
   });
 
   const cardScale = useTransform(scrollYProgress, [0, 1], [0.5, 1]);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    setThumbnailLoaded(!!img && img.complete && img.naturalWidth > 0);
+  }, [project.thumbnail]);
 
   return (
     <motion.div
@@ -69,14 +77,23 @@ export default function HighlightedProject({ index, project }: Props) {
         {project.description}
       </div>
 
-      <img
-        className="flex rounded-md border border-divider hover:mask-none"
-        style={{
-          maskImage: "linear-gradient(to bottom, #fff, transparent)",
-        }}
-        src={project.thumbnail}
-        alt="thumbnail"
-      />
+      <div className={`relative ${thumbnailLoaded ? "" : "min-h-[12rem]"}`}>
+        {!thumbnailLoaded || (
+          <Skeleton className="absolute inset-0 rounded-2xl" />
+        )}
+        <img
+          ref={imgRef}
+          className={`flex w-full rounded-md border border-divider hover:mask-none transition-opacity duration-500 ${
+            thumbnailLoaded ? "opacity-100" : "opacity-0"
+          }`}
+          style={{
+            maskImage: "linear-gradient(to bottom, #fff, transparent)",
+          }}
+          src={project.thumbnail}
+          alt="thumbnail"
+          onLoad={() => setThumbnailLoaded(true)}
+        />
+      </div>
     </motion.div>
   );
 }

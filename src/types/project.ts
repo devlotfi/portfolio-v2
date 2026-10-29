@@ -1,5 +1,4 @@
 export interface ProjectType {
-  id: string;
   title: string;
   description: string;
   logo: string;
