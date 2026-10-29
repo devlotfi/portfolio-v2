@@ -23,7 +23,7 @@ export default function App() {
 
   const backgroundPosition = useTransform(
     scrollY,
-    (value) => `0 0, 0 0, 0 0, 0 -${value / 10}px, 0 -${value / 10}px`
+    (value) => `0 0, 0 0, 0 0, 0 -${value / 10}px, 0 -${value / 10}px`,
   );
 
   return (

@@ -61,26 +61,19 @@ export default function ExperienceSection() {
           Learned various technologies and skills
         </TimelineSectionListItem>
       </TimelineSection>
-      <TimelineSection cardPosition="RIGHT" dateContent="10 july 2024">
+      <TimelineSection cardPosition="RIGHT" dateContent="july 2024">
         <TimelineSectionListItem>
           Obtained a bachelor's degree in Information Systems and Software
           Engineering
         </TimelineSectionListItem>
       </TimelineSection>
-      <TimelineSection
-        cardPosition="LEFT"
-        dateContent="In Progress..."
-        endBottom
-      >
+      <TimelineSection cardPosition="LEFT" dateContent="july 2026">
         <TimelineSectionListItem>
-          Currently studying for a master's degree
-        </TimelineSectionListItem>
-        <TimelineSectionListItem>
-          Specializing in Networks and Distributed Systems
+          Obtained a master's degree in networking and dsitributed systems
         </TimelineSectionListItem>
       </TimelineSection>
 
-      <SectionTitleH2 className="mt-[3rem]">Developer Jobs</SectionTitleH2>
+      <SectionTitleH2 className="mt-[3rem]">Work Experience</SectionTitleH2>
       <div className="flex items-center gap-5 p-[2rem]">
         <FontAwesomeIcon
           className="text-[25pt]"

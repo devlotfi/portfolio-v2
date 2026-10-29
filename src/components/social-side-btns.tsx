@@ -1,9 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faGithub,
-  faLinkedin,
-  faXTwitter,
-} from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import { ComponentPropsWithRef } from "react";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { motion } from "motion/react";
@@ -66,9 +62,6 @@ export default function SocialSideBtns() {
       </MotionSocialIcon>
       <MotionSocialIcon url="https://www.linkedin.com/in/lotfi-debbal-64489a2ba/">
         <FontAwesomeIcon icon={faLinkedin}></FontAwesomeIcon>
-      </MotionSocialIcon>
-      <MotionSocialIcon url="https://x.com/LDebbal">
-        <FontAwesomeIcon icon={faXTwitter}></FontAwesomeIcon>
       </MotionSocialIcon>
     </motion.div>
   );

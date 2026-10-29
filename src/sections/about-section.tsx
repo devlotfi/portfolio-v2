@@ -271,9 +271,9 @@ export default function AboutSection() {
         </div>
 
         <div className="flex absolute h-full gap-10">
-          <div className="flex w-[0.2rem] bg-gradient-to-t from-transparent via-divider to-transparent"></div>
-          <div className="flex w-[0.2rem] bg-gradient-to-t from-transparent via-divider to-transparent"></div>
-          <div className="flex w-[0.2rem] bg-gradient-to-t from-transparent via-divider to-transparent"></div>
+          <div className="flex w-[2px] bg-gradient-to-t from-transparent via-border to-transparent"></div>
+          <div className="flex w-[2px] bg-gradient-to-t from-transparent via-border to-transparent"></div>
+          <div className="flex w-[2px] bg-gradient-to-t from-transparent via-border to-transparent"></div>
         </div>
       </div>
     </div>
